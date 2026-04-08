@@ -1,0 +1,395 @@
+.school-app {
+  display: flex;
+  min-height: 100vh;
+  background: radial-gradient(circle at 15% 20%, #b7d9ff 0%, transparent 35%),
+    radial-gradient(circle at 85% 5%, #ffe8b5 0%, transparent 30%),
+    linear-gradient(160deg, #f4f5f6 0%, #ffffff 45%, #edf2f8 100%);
+}
+
+.sidebar {
+  width: 300px;
+  background: linear-gradient(200deg, #133a68 0%, #0e2747 100%);
+  color: #f4f9ff;
+  padding: 28px 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  animation: fade-slide 0.45s ease;
+}
+
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #133a68;
+  background: #f7c85d;
+}
+
+.sidebar h1 {
+  margin: 16px 0 6px;
+  line-height: 1.15;
+  font-size: 29px;
+}
+
+.muted {
+  margin: 0 0 20px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 10px;
+}
+
+.sidebar button {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f9ff;
+  border-radius: 12px;
+  padding: 11px 14px;
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.sidebar button:hover {
+  transform: translateX(3px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.sidebar button.active {
+  background: #f7c85d;
+  color: #102746;
+  border-color: #f7c85d;
+}
+
+.panel {
+  flex: 1;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: 34px;
+  color: #0d2f53;
+}
+
+.topbar p {
+  margin: 2px 0 0;
+  color: #355575;
+}
+
+.topbar-pill {
+  background: #0d2f53;
+  color: #eff6ff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.content {
+  display: grid;
+  gap: 16px;
+  animation: fade-slide 0.4s ease;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid #d8e3ef;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 14px 28px rgba(18, 39, 72, 0.07);
+}
+
+.card h3 {
+  margin: 0 0 12px;
+  color: #0d2f53;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.stat-grid article {
+  background: #f8fbff;
+  border: 1px solid #d7e4f1;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.stat-grid span {
+  font-size: 13px;
+  color: #4f6680;
+}
+
+.stat-grid strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 32px;
+  line-height: 1;
+  color: #0d2f53;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.split ul {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 10px;
+  color: #355575;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(140px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.form-grid h3 {
+  grid-column: 1 / -1;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  border: 1px solid #c9d8e8;
+  border-radius: 10px;
+  padding: 10px 11px;
+  background: white;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  background: #0d2f53;
+  color: #f1f7ff;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.06);
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th,
+td {
+  padding: 11px;
+  border-bottom: 1px solid #e4ebf4;
+  text-align: left;
+}
+
+th {
+  color: #4e6480;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status.paid {
+  background: #dff7e6;
+  color: #125f2f;
+}
+
+.status.due {
+  background: #ffe5d6;
+  color: #863915;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.tile p {
+  margin: 0 0 8px;
+}
+
+.tile small {
+  display: block;
+  color: #355575;
+  margin-top: 4px;
+}
+
+.attendance-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.attendance-controls h3 {
+  margin: 0;
+  margin-right: auto;
+}
+
+.attendance-list {
+  display: grid;
+  gap: 8px;
+}
+
+.attendance-row {
+  border: 1px solid #dce7f3;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.attendance-row div {
+  display: flex;
+  gap: 8px;
+}
+
+button.danger {
+  background: #a43721;
+}
+
+.fee-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.fee-list li {
+  border: 1px solid #dce7f3;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+@keyframes fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1050px) {
+  .school-app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(130px, 1fr));
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+  }
+
+  .tile-grid {
+    grid-template-columns: repeat(2, minmax(170px, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .panel {
+    padding: 14px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .stat-grid,
+  .tile-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-row,
+  .fee-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .attendance-row div {
+    width: 100%;
+  }
+
+  .attendance-row button,
+  .fee-list button,
+  .form-grid button {
+    width: 100%;
+  }
+}
