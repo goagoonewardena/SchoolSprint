@@ -27,5 +27,3 @@ This project demonstrates manual and automated testing of a Student Management S
 	- Login success
 	- Wrong-password rejection
 
-## Purpose
-To demonstrate QA skills for internship applications.
