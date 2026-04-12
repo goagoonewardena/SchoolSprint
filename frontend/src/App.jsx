@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 const menuGroup = [
@@ -52,6 +53,34 @@ const pageTitles = {
 function App() {
   const location = useLocation()
   const title = pageTitles[location.pathname] || 'School Dashboard'
+  const [currentUser, setCurrentUser] = useState(null)
+
+  useEffect(() => {
+    const syncUser = () => {
+      const raw = localStorage.getItem('authUser')
+      setCurrentUser(raw ? JSON.parse(raw) : null)
+    }
+
+    syncUser()
+    window.addEventListener('storage', syncUser)
+    window.addEventListener('auth-user-updated', syncUser)
+
+    return () => {
+      window.removeEventListener('storage', syncUser)
+      window.removeEventListener('auth-user-updated', syncUser)
+    }
+  }, [])
+
+  const displayName = currentUser?.username || 'Admin User'
+  const displayRole = currentUser?.role || 'admin'
+  const avatarLetter = displayName.charAt(0).toUpperCase()
+
+  const handleLogout = () => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('authUser')
+    window.dispatchEvent(new Event('auth-user-updated'))
+    window.location.href = '/login'
+  }
 
   return (
     <div className="dashboard-layout">
@@ -70,6 +99,9 @@ function App() {
             </nav>
           </div>
         ))}
+        <button style={{marginTop: '2rem', width: '90%', padding: '0.5rem', background: '#f44336', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer'}} onClick={handleLogout}>
+          Logout
+        </button>
       </aside>
 
       <main className="dashboard-main">
@@ -79,10 +111,10 @@ function App() {
           </div>
           <div className="header-profile">
             <span className="badge-dot">1</span>
-            <div className="avatar">A</div>
+            <div className="avatar">{avatarLetter}</div>
             <div>
-              <strong>Adam Holland</strong>
-              <p>admin</p>
+              <strong>{displayName}</strong>
+              <p>{displayRole}</p>
             </div>
           </div>
         </header>

@@ -1,12 +1,33 @@
+
 import { Link, useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 import './auth.css'
 
 function SignupPage() {
   const navigate = useNavigate()
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    navigate('/home')
+    setError('')
+    try {
+      const response = await fetch('http://localhost:5000/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: name, email, password })
+      })
+      const data = await response.json()
+      if (response.ok) {
+        navigate('/login')
+      } else {
+        setError(data.error || 'Signup failed')
+      }
+    } catch (err) {
+      setError('Network error')
+    }
   }
 
   return (
@@ -26,13 +47,36 @@ function SignupPage() {
           <p>Create your admin account.</p>
 
           <label htmlFor="signup-name">Full Name</label>
-          <input id="signup-name" type="text" placeholder="Aarav Gupta" required />
+          <input
+            id="signup-name"
+            type="text"
+            placeholder="Aarav Gupta"
+            required
+            value={name}
+            onChange={e => setName(e.target.value)}
+          />
 
           <label htmlFor="signup-email">Email</label>
-          <input id="signup-email" type="email" placeholder="admin@school.com" required />
+          <input
+            id="signup-email"
+            type="email"
+            placeholder="admin@school.com"
+            required
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+          />
 
           <label htmlFor="signup-password">Password</label>
-          <input id="signup-password" type="password" placeholder="Create password" required />
+          <input
+            id="signup-password"
+            type="password"
+            placeholder="Create password"
+            required
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+          />
+
+          {error && <div style={{ color: 'red', marginBottom: '1rem' }}>{error}</div>}
 
           <button type="submit">Create Account</button>
 
